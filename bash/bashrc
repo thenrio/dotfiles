@@ -1,7 +1,7 @@
 # (eval of dircolors output) has effect on ls program.
 # see dircolors/makefile
 #
-eval "$(dircolors $HOME/.dircolors)"
+# eval "$(dircolors $HOME/.dircolors)"
 
 # langs (python crash)
 # http://patrick.arminio.info/blog/2012/02/fix-valueerror-unknown-locale-utf8/
@@ -29,10 +29,6 @@ for f in ${__dirname__}/aliases.d/* ; do . $f; done
 
 # editor
 export EDITOR="nvim"
-
-# rbenv
-export PATH="$PATH:$HOME/.rbenv/bin"
-eval "$(rbenv init -)"
 
 # direnv
 # https://github.com/direnv/direnv/issues/68
