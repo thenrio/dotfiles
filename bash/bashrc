@@ -8,6 +8,9 @@
 export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
 
+# ssh agent, see https://wiki.archlinux.org/title/SSH_keys#SSH_agents
+export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.socket
+
 # exit hook for non interractive session (git clone)
 if [ -z "$PS1" ]; then
   # this is added by /etc/paths ... did not grep when it is read :)
@@ -35,7 +38,11 @@ export EDITOR="nvim"
 export DIRENV_LOG_FORMAT=""
 eval "$(direnv hook bash)"
 
-[ -f ~/.fzf.bash ] && source ~/.fzf.bash
+# mise?
+eval "$(mise activate bash)"
+
+# fzf? this is not required, it is now a package fzf
+# [ -f ~/.fzf.bash ] && source ~/.fzf.bash
 
 # stitched by yarn install/update script...
 export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
