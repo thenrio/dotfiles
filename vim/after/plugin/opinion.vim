@@ -14,15 +14,20 @@ set nogdefault " need explicit g at end of s//
 vnoremap < <gv
 vnoremap > >gv
 
-" New colorscheme onedark?
+" New colorscheme gruvbox?
 let g:lightline = {
-      \ 'colorscheme': 'onedark',
+      \ 'colorscheme': 'gruvbox',
       \ }
-colorscheme onedark
+set background=dark " or light
+" colorscheme gruvbox
+colorscheme catppuccin
+
+
 
 " UI
 set whichwrap+=<,>,h,l,[,]  " backspace and cursor keys wrap to 
                             " I actually like it, though it is NOT RECOMMENDED in help
-" paste
-set pastetoggle=<F2>
+" pastetoggle is no more supported
+" I have set paste, set nopaste
+" set pastetoggle=<F2>
 " }}

@@ -11,10 +11,11 @@ call plug#begin('~/.vim/vendor')
 Plug 'rstacruz/vim-opinion'
 
 " colorscheme test onedark?
-Plug 'joshdick/onedark.vim'
+Plug 'ellisonleao/gruvbox.nvim'
+Plug 'catppuccin/nvim'
+Plug 'shaunsingh/nord.nvim'
 
 " fuzzy search
-Plug 'junegunn/fzf', { 'dir': '~/.fzf', 'do': './install --all' }
 Plug 'junegunn/fzf.vim'
 
 " art
@@ -39,7 +40,6 @@ Plug 'itchyny/lightline.vim'
 Plug 'elixir-editors/vim-elixir'
 Plug 'fatih/vim-go', { 'do': ':GoUpdateBinaries' }
 Plug 'sheerun/vim-polyglot'
-Plug 'slim-template/vim-slim'
 
 " coc
 " also from https://github.com/rstacruz/vim-coc-settings
