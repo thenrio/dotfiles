@@ -1,1 +1,1 @@
-. /usr/share/autojump/autojump.sh
+. /etc/profile.d/autojump.bash
