@@ -10,10 +10,13 @@ call plug#begin('~/.vim/vendor')
 " sensible defaults are pulled from there
 Plug 'rstacruz/vim-opinion'
 
-" colorscheme test onedark?
-Plug 'ellisonleao/gruvbox.nvim'
+" colorscheme test ... many?
 Plug 'catppuccin/nvim'
+Plug 'ellisonleao/gruvbox.nvim'
+Plug 'folke/tokyonight.nvim'
 Plug 'shaunsingh/nord.nvim'
+Plug 'navarasu/onedark.nvim'
+Plug 'Mofiqul/dracula.nvim'
 
 " fuzzy search
 Plug 'junegunn/fzf.vim'

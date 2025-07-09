@@ -16,12 +16,13 @@ vnoremap > >gv
 
 " New colorscheme gruvbox?
 let g:lightline = {
-      \ 'colorscheme': 'gruvbox',
+      \ 'colorscheme': 'tokyonight',
       \ }
 set background=dark " or light
-" colorscheme gruvbox
-colorscheme catppuccin
-
+" colorscheme gruvbox ...
+" colorscheme onedark
+colorscheme tokyonight
+" colorscheme dracula
 
 
 " UI
