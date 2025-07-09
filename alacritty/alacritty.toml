@@ -4,18 +4,24 @@ size = 12.0
 [keyboard]
 bindings = [
 	{ key = "F11", action = "ToggleFullscreen" },
-	{ key = "N", mods = "Control", action = "SpawnNewInstance" }
+	{ key = "N", mods = "Control|Shift", action = "SpawnNewInstance" }
+]
+
+[general]
+import = [
+	# "~/.config/alacritty/dracula.toml"
+	# "~/.config/alacritty/onedark.toml"
+	"~/.config/alacritty/tokyonight.toml"
 ]
 
 [selection]
 save_to_clipboard = true
 
 [window]
-opacity = 0.98
+opacity = 0.99
 
 padding.x = 10
 padding.y = 10
 
 # decorations = "Full"
 # decorations_theme_variant = "Light" # "Dark"
-
