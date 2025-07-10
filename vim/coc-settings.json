@@ -9,7 +9,7 @@
     "vue"
   ],
   // elixir
-  "elixir.pathToElixirLS": "/opt/elixir-ls/0.23.0/language_server.sh",
+  "elixir.pathToElixirLS": "/opt/elixir-ls/0.28.0/language_server.sh",
   // "elixirLS.autoBuild": false,
   "elixirLS.dialyzerEnabled": false,
   // rust, do not show typing hints
