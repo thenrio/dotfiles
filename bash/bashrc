@@ -1,24 +1,18 @@
-# (eval of dircolors output) has effect on ls program.
-# see dircolors/makefile
-#
-# eval "$(dircolors $HOME/.dircolors)"
+# If not running interactively, don't do anything
+[[ $- != *i* ]] && return
+
+# vim
+set -o vi
+# editor
+export EDITOR="nvim"
+
+# https://wiki.archlinux.org/title/GNOME/Keyring#SSH_keys
+export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/gcr/ssh
 
 # langs (python crash)
 # http://patrick.arminio.info/blog/2012/02/fix-valueerror-unknown-locale-utf8/
 export LC_ALL=en_US.UTF-8
 export LANG=en_US.UTF-8
-
-# ssh agent, see https://wiki.archlinux.org/title/SSH_keys#SSH_agents
-export SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.socket
-
-# exit hook for non interractive session (git clone)
-if [ -z "$PS1" ]; then
-  # this is added by /etc/paths ... did not grep when it is read :)
-  export PATH="$PATH:/usr/local/bin"
-  return
-fi
-
-set -o vi
 
 # FIXME __dirname__=`dirname $(readlink "$0")`
 # http://stackoverflow.com/questions/59895/can-a-bash-script-tell-what-directory-its-stored-in
@@ -30,9 +24,6 @@ for f in ${__dirname__}/sources.d/* ; do . $f; done
 # aliases
 for f in ${__dirname__}/aliases.d/* ; do . $f; done
 
-# editor
-export EDITOR="nvim"
-
 # direnv
 # https://github.com/direnv/direnv/issues/68
 export DIRENV_LOG_FORMAT=""
@@ -41,10 +32,8 @@ eval "$(direnv hook bash)"
 # mise?
 eval "$(mise activate bash)"
 
-# fzf? this is not required, it is now a package fzf
-# [ -f ~/.fzf.bash ] && source ~/.fzf.bash
+# fzf, even if it is a package, we need bash stuff.
+[ -f ~/.fzf.bash ] && source ~/.fzf.bash
 
 # stitched by yarn install/update script...
 export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
-
-[ -f ~/.fzf.bash ] && source ~/.fzf.bash
