@@ -1,0 +1,38 @@
+#!/usr/bin/bash
+#
+# rusmux read project
+#
+usage() {
+  cat <<EOF
+$0 command args
+   --help
+
+starts a tmux session one window
+
+$0 session
+  when dir is a directory
+EOF
+}
+
+if (($# != 1)); then
+  usage && exit 1
+fi
+
+name="$1"
+
+# Create new session and first window
+TMUX= tmux new-session -d -s $name -n see
+
+# Create "see" window 
+tmux new-window -k -t $name:1 -n see
+tmux select-layout -t $name:1 main-horizontal
+tmux splitw -t $name:1
+tmux select-pane -t $name:1.1
+tmux select-window -t $name:1
+tmux set-hook -t $name client-session-changed "selectw -t 1;selectl main-horizontal;set-hook -u -t $name client-session-changed"
+
+if [ -z "$TMUX" ]; then
+  tmux -u attach-session -t $name
+else
+  tmux -u switch-client -t $name
+fi
