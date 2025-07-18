@@ -38,4 +38,6 @@ export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
 
 # stiched by uv
 . "$HOME/.local/bin/env"
+
+# stiched by rust
 . "$HOME/.cargo/env"
