@@ -59,3 +59,9 @@ Plug 'neoclide/coc-tsserver', {'do': 'yarn install --frozen-lockfile'}
 Plug 'honza/vim-snippets'
 
 call plug#end()
+
+" from chatgpt
+function! Log_to_sql() range
+  s/,\? \$/\r$/g
+  s/\$\(.*\) = '\(.*\)'/\\set v\1 \2/g
+endfunction
