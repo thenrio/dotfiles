@@ -1,0 +1,7 @@
+\set QUIET on
+\pset linestyle unicode
+\set HISTCONTROL ignoredups
+\set HISTSIZE 2000
+\set ON_ERROR_ROLLBACK interactive
+\x auto
+\set QUIET off
