@@ -60,8 +60,11 @@ Plug 'honza/vim-snippets'
 
 call plug#end()
 
-" from chatgpt
-function! Log_to_sql() range
+" from chatgpt, with an itch.
+function! Log_params_expand() range
   s/,\? \$/\r$/g
+endfunction
+
+function! Log_params_sub() range
   s/\$\(.*\) = '\(.*\)'/\\set v\1 \2/g
 endfunction
