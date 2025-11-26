@@ -30,8 +30,8 @@ eval "$(direnv hook bash)"
 # mise?
 eval "$(mise activate bash)"
 
-# fzf, even if it is a package, we need bash stuff.
-[ -f ~/.fzf.bash ] && source ~/.fzf.bash
+# fzf?
+eval "$(fzf --bash)"
 
 # stitched by yarn install/update script...
 export PATH="$HOME/.yarn/bin:$HOME/.config/yarn/global/node_modules/.bin:$PATH"
