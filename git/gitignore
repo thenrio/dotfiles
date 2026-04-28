@@ -1,5 +1,7 @@
 # ctags
 /tags
 
+.codex
+
 # python (enough for 2 and 3 __pycache__/*.pyc)
 *.pyc
