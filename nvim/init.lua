@@ -993,6 +993,9 @@ do
       end
     end,
   })
+
+  -- endwise
+  vim.pack.add { gh 'RRethy/nvim-treesitter-endwise' }
 end
 
 -- ============================================================
