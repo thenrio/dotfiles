@@ -394,6 +394,25 @@ do
 			topdelete = { text = "‾" }, ---@diagnostic disable-line: missing-fields
 			changedelete = { text = "~" }, ---@diagnostic disable-line: missing-fields
 		},
+		on_attach = function(bufnr)
+			local gitsigns = require("gitsigns")
+
+			vim.keymap.set("n", "]c", function()
+				if vim.wo.diff then
+					vim.cmd.normal({ "]c", bang = true })
+				else
+					gitsigns.nav_hunk("next")
+				end
+			end, { buffer = bufnr, desc = "Jump to next git [c]hange" })
+
+			vim.keymap.set("n", "[c", function()
+				if vim.wo.diff then
+					vim.cmd.normal({ "[c", bang = true })
+				else
+					gitsigns.nav_hunk("prev")
+				end
+			end, { buffer = bufnr, desc = "Jump to previous git [c]hange" })
+		end,
 	})
 
 	-- [[ Colorscheme ]]
@@ -1091,7 +1110,7 @@ do
 	-- require 'kickstart.plugins.lint'
 	-- require 'kickstart.plugins.autopairs'
 	-- require 'kickstart.plugins.neo-tree'
-	-- require 'kickstart.plugins.gitsigns' -- adds gitsigns recommended keymaps
+	-- require("kickstart.plugins.gitsigns") -- adds gitsigns recommended keymaps
 
 	-- NOTE: You can add your own plugins, configuration, etc from `lua/custom/plugins/*.lua`
 	--
