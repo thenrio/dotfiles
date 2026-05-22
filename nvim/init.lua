@@ -465,6 +465,13 @@ do
 
 	-- ... and there is more!
 	--  Check out: https://github.com/nvim-mini/mini.nvim
+
+	-- comment
+	require("mini.comment").setup({})
+	-- <opinion>
+	vim.keymap.set("n", "\\\\", "gcc", { remap = true, desc = "Toggle line comment" })
+	vim.keymap.set("v", "\\", "gc", { remap = true, desc = "Toggle line comment" })
+	-- </opinion>
 end
 
 -- ============================================================
@@ -859,6 +866,7 @@ do
 		format_on_save = function(bufnr)
 			-- You can specify filetypes to autoformat on save here:
 			local enabled_filetypes = {
+				elixir = true,
 				lua = true,
 				-- python = true,
 			}
