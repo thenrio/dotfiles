@@ -13,7 +13,7 @@
 [commit]
 	verbose = true
 [core]
-	editor = nvim --noplugin
+	editor = nvim
 	excludesfile = ~/.gitignore
 [credential]
 	helper = cache --timeout=3600
