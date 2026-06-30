@@ -887,7 +887,7 @@ do
 			local enabled_filetypes = {
 				elixir = true,
 				lua = true,
-				-- python = true,
+				python = true,
 			}
 			if enabled_filetypes[vim.bo[bufnr].filetype] then
 				return { timeout_ms = 500 }
@@ -901,7 +901,7 @@ do
 		-- You can also specify external formatters in here.
 		formatters_by_ft = {
 			lua = { "stylua" },
-			python = { "ruff" },
+			python = { "ruff_fix", "ruff_format" },
 			javascript = { "biome" },
 			typescript = { "biome" },
 			-- rust = { 'rustfmt' },
