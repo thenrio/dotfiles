@@ -41,19 +41,7 @@
 	name = thenrio
 	email = thierry.henrio@gmail.com
 	signingkey = 0283188174C66EB7A43302DD449505A931052A66
-[filesystem "Debian|1.8.0_242|/dev/sda5"]
-	timestampResolution = 2001 microseconds
-	minRacyThreshold = 5933 microseconds
-[filesystem "Debian|1.8.0_252-ea|/dev/sda5"]
-	timestampResolution = 1001 microseconds
-	minRacyThreshold = 5667 microseconds
 [fetch]
 	prune = true
-[filesystem "Debian|1.8.0_265|/dev/sda5"]
-	timestampResolution = 1001 microseconds
-	minRacyThreshold = 4045 microseconds
-[filesystem "Debian|1.8.0_265|/dev/sdb5"]
-	timestampResolution = 4001 microseconds
-	minRacyThreshold = 0 nanoseconds
 [diff]
 	algorithm = histogram
