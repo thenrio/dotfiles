@@ -52,6 +52,16 @@ local function pane_is_in_copy_mode(pane_id)
 	return in_copy_mode == "1"
 end
 
+local function exit_copy_mode(pane_id)
+	local _, exit_error = tmux_output({ "tmux", "send-keys", "-t", pane_id, "-X", "cancel" })
+
+	if exit_error then
+		return nil, exit_error
+	end
+
+	return true
+end
+
 local function relative_to(path, directory)
 	local normalized_path = vim.uv.fs_realpath(path) or vim.fs.normalize(path)
 	local normalized_directory = vim.uv.fs_realpath(directory) or vim.fs.normalize(directory)
@@ -87,8 +97,12 @@ function M.run()
 	end
 
 	if sibling_in_copy_mode then
-		vim.notify("The other tmux pane is in copy mode; exit it before running the test", vim.log.levels.WARN)
-		return
+		local exited_copy_mode, exit_error = exit_copy_mode(pane_id)
+
+		if not exited_copy_mode then
+			vim.notify(exit_error, vim.log.levels.ERROR)
+			return
+		end
 	end
 
 	local pane_cwd, cwd_error =
