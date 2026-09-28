@@ -764,7 +764,7 @@ do
 		basedpyright = {},
 
 		elixirls = {
-			cmd = { "/opt/elixir-ls/0.29.3/language_server.sh" },
+			cmd = { "/opt/elixir-ls/0.31.1/language_server.sh" },
 			settings = {
 				elixirLS = {
 					dialyzerEnabled = false,
