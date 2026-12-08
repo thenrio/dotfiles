@@ -1,8 +1,0 @@
-name: <%= @args[0] %>
-root: .
-windows:
-  - see:
-      layout: main-horizontal
-      panes:
-        -
-        - 
