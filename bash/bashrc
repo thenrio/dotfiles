@@ -49,3 +49,5 @@ case ":$PATH:" in
   *) export PATH="$PNPM_BIN:$PATH" ;;
 esac
 # pnpm end
+
+source /home/thenrio/.config/broot/launcher/bash/br
